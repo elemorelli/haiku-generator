@@ -76,7 +76,7 @@ import Layout from "@layouts/Layout.astro";
 <script>
   import generateHaiku from "@utils/haiku-generator";
 
-  const main = document.getElementById("haiku-main");
+  const main = document.getElementById("haiku-main")!;
 
   const directions: Record<string, string> = {
     t: "to top",
@@ -118,15 +118,15 @@ import Layout from "@layouts/Layout.astro";
 
   const { opening, middle, closing } = generateHaiku();
 
-  const openingEl = document.getElementById("opening");
-  const middleEl = document.getElementById("middle");
-  const closingEl = document.getElementById("closing");
+  const openingEl = document.getElementById("opening")!;
+  const middleEl = document.getElementById("middle")!;
+  const closingEl = document.getElementById("closing")!;
 
   openingEl.textContent = opening.text;
   middleEl.textContent = middle.text;
   closingEl.textContent = closing.text;
 
-  const pullToRefresh = document.getElementById("refresh-drag");
+  const pullToRefresh = document.getElementById("refresh-drag")!;
   let dragStartY = 0;
   let dragging = false;
 
