@@ -1,34 +1,37 @@
 {
-  "name": "haiku-generator",
-  "version": "1.0.0",
-  "private": true,
-  "author": "Ele Morelli",
-  "contributors": [
-    "Eleazar Morelli"
-  ],
-  "homepage": "https://github.com/elemorelli/haiku-generator",
-  "bugs": {
-    "url": "https://github.com/elemorelli/haiku-generator/issues"
-  },
-  "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "test": "vitest run"
-  },
-  "dependencies": {
-    "@fontsource/yuji-syuku": "^5.3.0",
-    "astro": "^7.2.0",
-    "astro-seo": "^1.1.0"
-  },
-  "allowScripts": {
-    "esbuild@0.28.1": true,
-    "sharp@0.34.5": true,
-    "sharp@0.35.3": true
-  },
-  "devDependencies": {
-    "vitest": "^4.1.10"
-  }
+	"name": "haiku-generator",
+	"version": "1.0.0",
+	"private": true,
+	"author": "Ele Morelli",
+	"contributors": [
+		"Eleazar Morelli"
+	],
+	"homepage": "https://github.com/elemorelli/haiku-generator",
+	"bugs": {
+		"url": "https://github.com/elemorelli/haiku-generator/issues"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"start": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"astro": "astro",
+		"test": "vitest run",
+		"format": "biome format --write .",
+		"lint": "biome lint ."
+	},
+	"dependencies": {
+		"@fontsource/yuji-syuku": "^5.3.0",
+		"astro": "^7.2.0",
+		"astro-seo": "^1.1.0"
+	},
+	"allowScripts": {
+		"esbuild@0.28.1": true,
+		"sharp@0.34.5": true,
+		"sharp@0.35.3": true
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.7",
+		"vitest": "^4.1.10"
+	}
 }
