@@ -1,53 +1,66 @@
 import { closingLines, middleLines, openingLines } from "@utils/haiku-lines";
 import type { Haiku, Line } from "../types/haiku";
 
-const countSyllables = (text: string) => {
-  const normalized = text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "") // removes accents
-    .replace(/[^a-zñü\s]/g, "");
+const ACCENT_FOLD: Record<string, string> = {
+  á: "a",
+  é: "e",
+  í: "i",
+  ó: "o",
+  ú: "u",
+  ü: "u",
+};
 
-  const vowels = "aeiouü";
-  const diphthongs = ["ai", "au", "ei", "eu", "oi", "ou", "ia", "ie", "io", "ua", "ue", "uo", "iu", "ui"];
+const VOWELS = "aeiou";
 
-  const words = normalized.split(/\s+/);
+const DIPHTHONGS = ["ai", "au", "ei", "eu", "oi", "ou", "ia", "ie", "io", "ua", "ue", "uo", "iu", "ui"];
+
+const foldAccent = (char: string) => ACCENT_FOLD[char] ?? char;
+
+const isAccentedClosedVowel = (char: string) => char === "í" || char === "ú";
+
+export const countSyllables = (text: string) => {
+  const cleaned = text.toLowerCase().replace(/[^a-zñáéíóúü\s]/g, "");
+  const words = cleaned.split(/\s+/).filter((word) => word.length > 0);
 
   let syllables = 0;
 
   for (const word of words) {
+    if (word === "y") {
+      syllables++;
+      continue;
+    }
+
     let i = 0;
 
     while (i < word.length) {
-      const char = word[i];
+      const foldedChar = foldAccent(word[i]);
 
-      if (vowels.includes(char)) {
-        const next = word.slice(i, i + 2);
-        const nextThree = word.slice(i, i + 3);
-
-        // triptongo
-        if (
-          nextThree.length === 3 &&
-          vowels.includes(nextThree[0]) &&
-          vowels.includes(nextThree[1]) &&
-          vowels.includes(nextThree[2])
-        ) {
-          syllables++;
-          i += 3;
-          continue;
-        }
-
-        // diptongo
-        if (diphthongs.includes(next)) {
-          syllables++;
-          i += 2;
-          continue;
-        }
-
-        // vocal sola
-        syllables++;
+      if (!VOWELS.includes(foldedChar)) {
+        i++;
+        continue;
       }
 
+      const rawTriplet = word.slice(i, i + 3);
+      const rawPair = word.slice(i, i + 2);
+      const foldedTriplet = [...rawTriplet].map(foldAccent).join("");
+      const foldedPair = [...rawPair].map(foldAccent).join("");
+      const tripletIsAllVowels = rawTriplet.length === 3 && [...foldedTriplet].every((c) => VOWELS.includes(c));
+      const tripletHasAccentedClosedVowel = [...rawTriplet].some(isAccentedClosedVowel);
+      const pairHasAccentedClosedVowel = [...rawPair].some(isAccentedClosedVowel);
+
+      if (tripletIsAllVowels && !tripletHasAccentedClosedVowel) {
+        syllables++;
+        i += 3;
+        continue;
+      }
+
+      if (DIPHTHONGS.includes(foldedPair) && !pairHasAccentedClosedVowel) {
+        syllables++;
+        i += 2;
+        continue;
+      }
+
+      syllables++;
       i++;
     }
   }
