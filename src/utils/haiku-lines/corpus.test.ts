@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countSyllables } from "../haiku-generator";
+import { countSyllables } from "../syllables";
 import { closingLines, middleLines, openingLines } from "./index";
 
 describe("haiku line pools", () => {

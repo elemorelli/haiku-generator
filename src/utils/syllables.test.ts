@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countSyllables } from "./haiku-generator";
+import { countSyllables } from "./syllables";
 
 describe("countSyllables", () => {
   it("counts one syllable per plain vowel", () => {
