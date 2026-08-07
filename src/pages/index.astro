@@ -1,73 +1,17 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import generateHaiku from "@utils/haiku-generator";
-
-const { opening, middle, closing } = generateHaiku();
-
-const directions = {
-  t: "to top",
-  r: "to right",
-  b: "to bottom",
-  l: "to left",
-  tr: "to top right",
-  br: "to bottom right",
-  bl: "to bottom left",
-  tl: "to top left",
-};
-
-const directionKeys = Object.keys(directions);
-const randomDirection = directions[directionKeys[Math.floor(Math.random() * directionKeys.length)]];
-
-const colors = [
-  "#020617", // slate-950
-  "#27272a", // zinc-800
-  "#475569", // slate-600
-  "#78716c", // stone-500
-
-  "#ef4444", // red-500
-  "#f97316", // orange-500
-  "#f59e0b", // amber-500
-  "#fcd34d", // amber-300
-
-  "#4d7c0f", // lime-700
-  "#a3e635", // lime-400
-  "#22c55e", // green-500
-  "#059669", // emerald-600
-
-  "#0f766e", // teal-700
-  "#22d3ee", // cyan-400
-  "#3b82f6", // blue-500
-  "#7dd3fc", // sky-300
-  "#4338ca", // indigo-700
-  "#6d28d9", // violet-700
-
-  "#f0abfc", // fuchsia-300
-  "#ec4899", // pink-500
-  "#fb7185", // rose-400
-];
-
-const pick = (arr: string[]) => arr.splice(Math.floor(Math.random() * arr.length), 1)[0];
-const firstColor = pick(colors);
-const secondColor = pick(colors);
-
 ---
 
 <Layout title="Haiku Generator">
-  <main
-    class="haiku-bg"
-    style={`
-      --gradient-direction: ${randomDirection};
-      --color-from: ${firstColor};
-      --color-to: ${secondColor};
-    `}>
+  <main id="haiku-main" class="haiku-bg">
     <div id="refresh-drag" class="pull-refresh hidden">
       <span>Regenerating Haiku...</span>
     </div>
 
     <div class="haiku-container">
-      <p id="opening" class="haiku-line">{opening.text}</p>
-      <p id="middle" class="haiku-line">{middle.text}</p>
-      <p id="closing" class="haiku-line">{closing.text}</p>
+      <p id="opening" class="haiku-line"></p>
+      <p id="middle" class="haiku-line"></p>
+      <p id="closing" class="haiku-line"></p>
     </div>
   </main>
 </Layout>
@@ -79,7 +23,11 @@ const secondColor = pick(colors);
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    background: linear-gradient(var(--gradient-direction), var(--color-from), var(--color-to));
+    background: linear-gradient(
+      var(--gradient-direction, to bottom),
+      var(--color-from, #020617),
+      var(--color-to, #27272a)
+    );
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -126,30 +74,105 @@ const secondColor = pick(colors);
 </style>
 
 <script>
-  const pullToRefresh = document.getElementById("refresh-drag");
-  let touchstartY = 0;
+  import generateHaiku from "@utils/haiku-generator";
 
-  document.addEventListener("touchstart", (e) => {
-    touchstartY = e.touches[0].clientY;
+  const main = document.getElementById("haiku-main");
+
+  const directions: Record<string, string> = {
+    t: "to top",
+    r: "to right",
+    b: "to bottom",
+    l: "to left",
+    tr: "to top right",
+    br: "to bottom right",
+    bl: "to bottom left",
+    tl: "to top left",
+  };
+
+  const directionKeys = Object.keys(directions);
+  const randomDirection = directions[directionKeys[Math.floor(Math.random() * directionKeys.length)]];
+
+  const colors = [
+    "#020617", // slate-950
+    "#27272a", // zinc-800
+    "#475569", // slate-600
+    "#78716c", // stone-500
+
+    "#ef4444", // red-500
+    "#f97316", // orange-500
+    "#f59e0b", // amber-500
+    "#fcd34d", // amber-300
+
+    "#4d7c0f", // lime-700
+    "#a3e635", // lime-400
+    "#22c55e", // green-500
+    "#059669", // emerald-600
+
+    "#0f766e", // teal-700
+    "#22d3ee", // cyan-400
+    "#3b82f6", // blue-500
+    "#7dd3fc", // sky-300
+    "#4338ca", // indigo-700
+    "#6d28d9", // violet-700
+
+    "#f0abfc", // fuchsia-300
+    "#ec4899", // pink-500
+    "#fb7185", // rose-400
+  ];
+
+  const pick = (arr: string[]) => arr.splice(Math.floor(Math.random() * arr.length), 1)[0];
+  const firstColor = pick(colors);
+  const secondColor = pick(colors);
+
+  main.style.setProperty("--gradient-direction", randomDirection);
+  main.style.setProperty("--color-from", firstColor);
+  main.style.setProperty("--color-to", secondColor);
+
+  const { opening, middle, closing } = generateHaiku();
+
+  const openingEl = document.getElementById("opening");
+  const middleEl = document.getElementById("middle");
+  const closingEl = document.getElementById("closing");
+
+  openingEl.textContent = opening.text;
+  middleEl.textContent = middle.text;
+  closingEl.textContent = closing.text;
+
+  const pullToRefresh = document.getElementById("refresh-drag");
+  let dragStartY = 0;
+  let dragging = false;
+
+  document.addEventListener("pointerdown", (e) => {
+    dragStartY = e.clientY;
+    dragging = true;
   });
 
-  document.addEventListener("touchmove", (e) => {
-    const touchY = e.touches[0].clientY;
-    if (touchY - touchstartY > 0 && window.scrollY === 0) {
+  document.addEventListener("pointermove", (e) => {
+    if (!dragging) {
+      return;
+    }
+
+    if (e.clientY - dragStartY > 0 && window.scrollY === 0) {
       pullToRefresh.classList.add("visible");
       e.preventDefault();
     }
   });
 
-  document.addEventListener("touchend", () => {
+  document.addEventListener("pointerup", () => {
+    dragging = false;
+
     if (pullToRefresh.classList.contains("visible")) {
       location.reload();
     }
   });
 
+  document.addEventListener("pointercancel", () => {
+    dragging = false;
+  });
+
   const reveal = (el: HTMLElement, delay: number) => setTimeout(() => el.classList.add("visible"), delay);
 
-  reveal(document.getElementById("opening"), 1000);
-  reveal(document.getElementById("middle"), 2000);
-  reveal(document.getElementById("closing"), 3000);
+  reveal(openingEl, 1000);
+  reveal(middleEl, 2000);
+  reveal(closingEl, 3000);
 </script>
