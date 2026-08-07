@@ -93,31 +93,19 @@ import Layout from "@layouts/Layout.astro";
   const randomDirection = directions[directionKeys[Math.floor(Math.random() * directionKeys.length)]];
 
   const colors = [
-    "#020617", // slate-950
-    "#27272a", // zinc-800
-    "#475569", // slate-600
-    "#78716c", // stone-500
+    "#1e1b4b", // indigo-950, noche
+    "#334155", // slate-700, tormenta
+    "#78716c", // stone-500, piedra de templo
+    "#5b21b6", // violet-800, crepúsculo
 
-    "#ef4444", // red-500
-    "#f97316", // orange-500
-    "#f59e0b", // amber-500
-    "#fcd34d", // amber-300
+    "#115e59", // teal-800, niebla
+    "#065f46", // emerald-800, bosque
+    "#991b1b", // red-800, arce apagado
+    "#b45309", // amber-700, incienso
 
-    "#4d7c0f", // lime-700
-    "#a3e635", // lime-400
-    "#22c55e", // green-500
-    "#059669", // emerald-600
-
-    "#0f766e", // teal-700
-    "#22d3ee", // cyan-400
-    "#3b82f6", // blue-500
-    "#7dd3fc", // sky-300
-    "#4338ca", // indigo-700
-    "#6d28d9", // violet-700
-
-    "#f0abfc", // fuchsia-300
-    "#ec4899", // pink-500
-    "#fb7185", // rose-400
+    "#1e40af", // blue-800, cielo de montaña
+    "#57534e", // stone-600, nublado
+    "#0f172a", // slate-900, carbón
   ];
 
   const pick = (arr: string[]) => arr.splice(Math.floor(Math.random() * arr.length), 1)[0];
