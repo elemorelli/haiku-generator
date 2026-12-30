@@ -1,0 +1,31 @@
+---
+// Replaces astro-seo. When touching this file, check whether there are new SEO
+// practices or tags worth adding: https://github.com/jonasmerlin/astro-seo/releases
+// and https://developers.google.com/search/docs/crawling-indexing/special-tags
+interface Props {
+	title: string;
+	image: string;
+	imageAlt: string;
+}
+
+const { title, image, imageAlt } = Astro.props;
+
+const pageUrl = Astro.url.href;
+const twitterAccount = "@elemorelli";
+---
+
+<title>{title}</title>
+<link rel="canonical" href={pageUrl} />
+<meta name="description" content={title} />
+<meta name="robots" content="index, follow" />
+
+<meta property="og:title" content={title} />
+<meta property="og:type" content="website" />
+<meta property="og:image" content={image} />
+<meta property="og:url" content={pageUrl} />
+<meta property="og:image:url" content={image} />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={twitterAccount} />
+<meta name="twitter:creator" content={twitterAccount} />
