@@ -21,9 +21,9 @@
 		"lint": "biome lint ."
 	},
 	"dependencies": {
-		"@fontsource/yuji-syuku": "^5.3.0",
-		"astro": "^7.2.0",
-		"astro-seo": "^1.1.0"
+		"@fontsource/yuji-syuku": "^5.3.2",
+		"astro": "^7.5.4",
+		"astro-seo": "^1.2.0"
 	},
 	"allowScripts": {
 		"esbuild@0.28.1": true,
@@ -31,7 +31,7 @@
 		"sharp@0.35.3": true
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.7",
-		"vitest": "^4.1.10"
+		"@biomejs/biome": "2.6.12",
+		"vitest": "^4.1.12"
 	}
 }
